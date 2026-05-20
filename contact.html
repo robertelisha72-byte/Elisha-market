@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELISHA MARKET - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🛒 ELISHA MARKET</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('produits.html')">🛍️ Produits</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Contactez-nous</h1>
+        <form id="contact-form">
+            <div class="form-group">
+                <label>Votre nom</label>
+                <input type="text" required>
+            </div>
+            <div class="form-group">
+                <label>Votre email</label>
+                <input type="email" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea rows="5" required placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="btn">Envoyer le message</button>
+        </form>
+        
+        <h2>📍 Nos coordonnées</h2>
+        <p>📞 Téléphone: +225 01 23 45 67<br>
+        📧 Email: contact@elishamarket.com<br>
+        📍 Adresse: 123 Avenue principale, Abidjan</p>
+    </div>
+
+    <footer><p>&copy; 2024 ELISHA MARKET</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

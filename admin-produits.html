@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Gestion produits</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>📦 Gestion produits</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">← Retour</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Gestion des produits</h1>
+        
+        <h2>➕ Ajouter un produit</h2>
+        <form id="add-product-form">
+            <div class="form-group"><input type="text" id="prod-nom" placeholder="Nom du produit" required></div>
+            <div class="form-group"><input type="number" id="prod-prix" placeholder="Prix (FCFA)" required></div>
+            <div class="form-group"><input type="number" id="prod-stock" placeholder="Stock" required></div>
+            <button type="submit" class="btn">Ajouter le produit</button>
+        </form>
+        
+        <h2>📋 Liste des produits</h2>
+        <table class="admin-table" id="admin-products-table">
+            <thead>
+                <tr><th>ID</th><th>Nom</th><th>Prix</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="products-list"></tbody>
+        </table>
+    </div>
+
+    <footer><p>&copy; 2024 ELISHA MARKET</p></footer>
+    <script src="script.js"></script>
+    <script>
+        function afficherProduitsAdmin() {
+            const tbody = document.getElementById('products-list');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            produits.forEach(p => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = p.id;
+                row.insertCell(1).textContent = p.nom;
+                row.insertCell(2).textContent = p.prix + ' FCFA';
+                row.insertCell(3).textContent = p.stock;
+                const actions = row.insertCell(4);
+                actions.innerHTML = `<button class="btn btn-danger" onclick="supprimerProduit(${p.id})">🗑 Supprimer</button>`;
+            });
+        }
+        
+        function supprimerProduit(id) {
+            produits = produits.filter(p => p.id !== id);
+            afficherProduitsAdmin();
+            afficherMessage('Produit supprimé', 'success');
+        }
+        
+        document.getElementById('add-product-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nom = document.getElementById('prod-nom').value;
+            const prix = parseInt(document.getElementById('prod-prix').value);
+            const stock = parseInt(document.getElementById('prod-stock').value);
+            const newId = produits.length + 1;
+            produits.push({ id: newId, nom, prix, stock, image: 'https://via.placeholder.com/150' });
+            afficherProduitsAdmin();
+            this.reset();
+            afficherMessage('Produit ajouté !', 'success');
+        });
+        
+        afficherProduitsAdmin();
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELISHA MARKET - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🛒 ELISHA MARKET</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Connexion à votre compte</h1>
+        <form id="login-form" class="login-form">
+            <div class="form-group">
+                <label>📧 Email</label>
+                <input type="email" id="email" required placeholder="exemple@email.com">
+            </div>
+            <div class="form-group">
+                <label>🔒 Mot de passe</label>
+                <input type="password" id="password" required placeholder="Entrez votre mot de passe">
+            </div>
+            <button type="submit" class="btn">Se connecter</button>
+        </form>
+        <p style="margin-top: 1rem; text-align: center;">
+            Admin: robert@elishamarket.com / admin123<br>
+            Client: jean@email.com / client123
+        </p>
+    </div>
+
+    <footer><p>&copy; 2024 ELISHA MARKET</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

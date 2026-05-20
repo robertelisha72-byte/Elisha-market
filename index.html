@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELISHA MARKET - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1>🛒 ELISHA MARKET</h1>
+                <p>Votre supermarché de confiance</p>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('produits.html')">🛍️ Produits</button>
+                <button class="nav-btn" onclick="naviguerVers('panier.html')">🛒 Panier</button>
+                <button class="nav-btn" onclick="naviguerVers('paiement.html')">💳 Paiement</button>
+                <button class="nav-btn" onclick="naviguerVers('contact.html')">📞 Contact</button>
+                <button class="nav-btn" onclick="naviguerVers('connexion.html')">🔑 Connexion</button>
+                <span id="session-user" style="margin-left: 1rem; color: #764ba2;"></span>
+                <button id="btn-deconnexion" class="nav-btn btn-danger">🚪 Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Bienvenue chez ELISHA MARKET</h1>
+        <p>Votre supermarché préféré pour des courses de qualité à prix abordables !</p>
+        
+        <h2>✨ Nos offres du moment</h2>
+        <div class="products-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem;">
+            <div class="product-card"><h3>Riz 5kg</h3><p>3 500 FCFA</p><button class="btn" onclick="ajouterAuPanier(1)">Acheter</button></div>
+            <div class="product-card"><h3>Huile 1L</h3><p>1 200 FCFA</p><button class="btn" onclick="ajouterAuPanier(2)">Acheter</button></div>
+            <div class="product-card"><h3>Sucre 1kg</h3><p>800 FCFA</p><button class="btn" onclick="ajouterAuPanier(3)">Acheter</button></div>
+        </div>
+        
+        <h2>📍 Horaires d'ouverture</h2>
+        <p>Lundi - Samedi: 8h00 - 21h00<br>Dimanche: 9h00 - 13h00</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 ELISHA MARKET - Le supermarché qui vous simplifie la vie</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

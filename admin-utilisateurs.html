@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Gestion utilisateurs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>👥 Gestion utilisateurs</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('admin-robert.html')">← Retour</button>
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Gestion des utilisateurs</h1>
+        
+        <h2>➕ Ajouter un utilisateur</h2>
+        <form id="add-user-form">
+            <div class="form-group"><input type="text" id="user-nom" placeholder="Nom complet" required></div>
+            <div class="form-group"><input type="email" id="user-email" placeholder="Email" required></div>
+            <div class="form-group"><input type="password" id="user-password" placeholder="Mot de passe" required></div>
+            <select id="user-role">
+                <option value="client">Client</option>
+                <option value="admin">Administrateur</option>
+            </select>
+            <button type="submit" class="btn">Ajouter l'utilisateur</button>
+        </form>
+        
+        <h2>📋 Liste des utilisateurs</h2>
+        <table class="admin-table">
+            <thead><tr><th>ID</th><th>Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr></thead>
+            <tbody id="users-list"></tbody>
+        </table>
+    </div>
+
+    <footer><p>&copy; 2024 ELISHA MARKET</p></footer>
+    <script src="script.js"></script>
+    <script>
+        function afficherUtilisateurs() {
+            const tbody = document.getElementById('users-list');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            utilisateurs.forEach(u => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = u.id;
+                row.insertCell(1).textContent = u.nom;
+                row.insertCell(2).textContent = u.email;
+                row.insertCell(3).textContent = u.role;
+                const actions = row.insertCell(4);
+                actions.innerHTML = `<button class="btn btn-danger" onclick="supprimerUtilisateur(${u.id})">🗑 Supprimer</button>`;
+            });
+        }
+        
+        function supprimerUtilisateur(id) {
+            if(id === 1) { alert('Impossible de supprimer le fondateur Robert'); return; }
+            utilisateurs = utilisateurs.filter(u => u.id !== id);
+            localStorage.setItem('utilisateurs', JSON.stringify(utilisateurs));
+            afficherUtilisateurs();
+            afficherMessage('Utilisateur supprimé', 'success');
+        }
+        
+        document.getElementById('add-user-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nom = document.getElementById('user-nom').value;
+            const email = document.getElementById('user-email').value;
+            const motDePasse = document.getElementById('user-password').value;
+            const role = document.getElementById('user-role').value;
+            const newId = utilisateurs.length + 1;
+            utilisateurs.push({ id: newId, nom, email, role, motDePasse });
+            localStorage.setItem('utilisateurs', JSON.stringify(utilisateurs));
+            afficherUtilisateurs();
+            this.reset();
+            afficherMessage('Utilisateur ajouté !', 'success');
+        });
+        
+        afficherUtilisateurs();
+    </script>
+</body>
+</html>

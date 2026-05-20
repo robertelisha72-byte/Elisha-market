@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELISHA MARKET - Facture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><h1>🛒 ELISHA MARKET</h1></div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="naviguerVers('index.html')">🏠 Accueil</button>
+                <button class="nav-btn" onclick="naviguerVers('produits.html')">🛍️ Nouvel achat</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🧾 Facture</h1>
+        <div id="facture-details"></div>
+        <button class="btn" onclick="window.print()">🖨️ Imprimer la facture</button>
+    </div>
+
+    <footer><p>&copy; 2024 ELISHA MARKET</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
